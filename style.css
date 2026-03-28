@@ -1,0 +1,136 @@
+﻿:root {
+  --bg-main: rgba(5, 8, 14, 0.52);
+  --bg-card: rgba(14, 20, 30, 0.7);
+  --line-soft: rgba(255, 255, 255, 0.18);
+  --line-strong: rgba(255, 255, 255, 0.4);
+  --text-main: #f6fbff;
+  --text-dim: #a9b5cb;
+  --accent-cool: #4fb8ff;
+  --accent-warm: #ffd15a;
+  --accent-hot: #ff5e6a;
+  --ok: #39d98a;
+  --warn: #ffbe4a;
+  --danger: #ff6d7a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-main);
+  background: transparent;
+}
+
+.overlay-root {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.meter-card {
+  width: min(940px, 100%);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.gauge-shell {
+  position: relative;
+  margin-top: 6px;
+}
+
+#gaugeSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gauge-background {
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.gauge-background-shade {
+  pointer-events: none;
+  fill: rgba(7, 12, 22, 0.28);
+}
+
+.arc-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.arc-active {
+  fill: none;
+  stroke: url(#accentGradient);
+  stroke-width: 8;
+  stroke-linecap: round;
+  opacity: 0.95;
+}
+
+#needle {
+  stroke: #f4f7ff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.45));
+}
+
+#needleTail {
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+#needlePivotOuter {
+  fill: #121a2a;
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 2;
+}
+
+#needlePivotInner {
+  fill: #f6fbff;
+}
+
+.scale-tick {
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.scale-tick.minor {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.6;
+}
+
+.scale-label {
+  fill: rgba(246, 251, 255, 0.9);
+  font-size: 21px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .scale-label {
+    font-size: 17px;
+  }
+}

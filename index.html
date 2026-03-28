@@ -1,0 +1,82 @@
+﻿<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hype Meter Overlay</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="overlay-root" aria-live="polite">
+      <section class="meter-card" aria-label="Hype meter">
+        <div class="gauge-shell">
+          <svg
+            id="gaugeSvg"
+            viewBox="0 0 700 440"
+            role="img"
+            aria-label="Miernik hype"
+          >
+            <defs>
+              <filter
+                id="softGlow"
+                x="-40%"
+                y="-40%"
+                width="180%"
+                height="180%"
+              >
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <clipPath id="gaugeBackgroundClip">
+                <path id="gaugeBackgroundClipPath" d="" />
+              </clipPath>
+            </defs>
+
+            <image
+              id="gaugeBackgroundImage"
+              class="gauge-background hidden"
+              href=""
+              x="0"
+              y="0"
+              width="0"
+              height="0"
+              preserveAspectRatio="xMidYMid slice"
+              clip-path="url(#gaugeBackgroundClip)"
+            />
+            <path
+              id="gaugeBackgroundShade"
+              class="gauge-background-shade hidden"
+              d=""
+              clip-path="url(#gaugeBackgroundClip)"
+            />
+
+            <path id="arcTrack" class="arc-track" d="" />
+            <path
+              id="arcActive"
+              class="arc-active"
+              d=""
+              filter="url(#softGlow)"
+            />
+
+            <g id="scaleLayer"></g>
+
+            <g id="needleGroup">
+              <line id="needle" x1="350" y1="290" x2="350" y2="100" />
+              <line id="needleTail" x1="350" y1="290" x2="350" y2="318" />
+            </g>
+
+            <circle id="needlePivotOuter" cx="350" cy="290" r="15" />
+            <circle id="needlePivotInner" cx="350" cy="290" r="8" />
+          </svg>
+        </div>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="tmi.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
